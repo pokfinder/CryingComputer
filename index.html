@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>CryingComputer.exe</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10131c; --panel:#1a2231; --screen:#090f19; --cyan:#8edbff; --muted:#9ba8bb; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:radial-gradient(ellipse at 50% 35%,#263449 0%,var(--bg) 65%); color:#f5f7fb; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    main { width:min(100%,620px); text-align:center; }
+    .eyebrow { color:var(--cyan); letter-spacing:.24em; font-size:.72rem; text-transform:uppercase; }
+    h1 { margin:12px 0 8px; font-size:clamp(2rem,8vw,3.5rem); letter-spacing:-.07em; }
+    .subtitle { color:var(--muted); margin:0 0 30px; line-height:1.6; }
+    .computer { width:min(100%,440px); margin:0 auto; }
+    .monitor { background:linear-gradient(145deg,#e2e7ef,#9daabd); padding:13px; border-radius:23px; box-shadow:0 22px 60px #0008,inset 0 2px 2px #fff; }
+    .screen { position:relative; overflow:hidden; height:260px; display:grid; place-items:center; border-radius:13px; background:radial-gradient(ellipse at 50% 20%,#23344a,#080e18 72%); border:2px solid #748197; }
+    .face { position:relative; width:230px; height:190px; }
+    .eye { position:absolute; top:65px; width:43px; height:25px; border-top:7px solid #f5f7fb; border-radius:50%; }
+    .eye.left { left:48px; transform:rotate(12deg) }
+    .eye.right { right:48px; transform:rotate(-12deg) }
+    .pupil { position:absolute; top:4px; left:17px; width:8px; height:8px; border-radius:50%; background:var(--cyan); }
+    .mouth { position:absolute; left:96px; top:113px; width:38px; height:24px; border:5px solid #f5f7fb; border-bottom:0; border-radius:30px 30px 0 0; }
+    .tear { position:absolute; top:91px; width:13px; height:23px; border-radius:60% 40% 65% 45%; background:linear-gradient(#b8edff,#48b9f2); opacity:0; filter:drop-shadow(0 0 7px #53c7ff88); animation:cry 1.55s infinite ease-in; }
+    .tear.one { left:72px; animation-delay:0s }
+    .tear.two { right:72px; animation-delay:.72s }
+    @keyframes cry { 0% { transform:translateY(0) scale(.8); opacity:0 } 15% {opacity:1} 85% {opacity:1} 100% {transform:translateY(85px) scale(1.08);opacity:0} }
+    .stand { width:105px; height:25px; margin:auto; background:linear-gradient(90deg,#8995a8,#e0e5ed,#8995a8); clip-path:polygon(30% 0,70% 0,78% 100%,22% 100%); }
+    .base { width:170px; height:13px; margin:auto; border-radius:50%; background:linear-gradient(#e2e7ef,#8794a8); }
+    .status { margin:25px auto 0; padding:18px; width:min(100%,440px); background:#151d2a; border:1px solid #354258; border-radius:14px; }
+    .status small { display:block; color:var(--muted); letter-spacing:.12em; font-size:.68rem; text-transform:uppercase; }
+    #message { margin:10px 0 0; color:var(--cyan); font-size:clamp(1rem,4vw,1.2rem); min-height:1.6em; }
+    .ticker { margin:19px 0 0; color:#77869c; font-size:.75rem; }
+    button { margin-top:22px; border:1px solid #53647d; border-radius:999px; padding:11px 18px; color:#eaf6ff; background:#202d40; font:inherit; cursor:pointer; }
+    button:hover { background:#2b4059 }
+    footer { margin-top:27px; color:#66758b; font-size:.7rem; }
+    @media (prefers-reduced-motion:reduce) { .tear { animation:none; opacity:.8; transform:translateY(28px) } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">system status: emotionally unavailable</div>
+    <h1>CryingComputer.exe</h1>
+    <p class="subtitle">A little memorial to every trade that promised green and delivered red.</p>
+    <section class="computer" aria-label="A computer crying animated blue tears">
+      <div class="monitor"><div class="screen">
+        <div class="face" aria-hidden="true">
+          <div class="eye left"><i class="pupil"></i></div>
+          <div class="eye right"><i class="pupil"></i></div>
+          <div class="mouth"></div>
+          <div class="tear one"></div><div class="tear two"></div>
+        </div>
+      </div></div>
+      <div class="stand"></div><div class="base"></div>
+    </section>
+    <section class="status" aria-live="polite">
+      <small>latest system notification</small>
+      <p id="message">Portfolio.exe has stopped responding.</p>
+    </section>
+    <p class="ticker">P&amp;L: emotionally negative · Hope: still loading...</p>
+    <button id="comfort" type="button">Try to cheer it up</button>
+    <footer>OPENED AGAIN. STILL RED. STILL HERE.</footer>
+  </main>
+  <script>
+    const messages = [
+      "Portfolio.exe has stopped responding.",
+      "Buy high. Cry higher.",
+      "The chart is down bad. So are we.",
+      "Take profit? We don't know her.",
+      "Another day, another character-building candle.",
+      "Wallet balance: don't ask.",
+      "Loading recovery... 0.01% complete.",
+      "Even the stop-loss needs a hug.",
+      "Green candles are now a paid feature.",
+      "We came for generational wealth and got generational stress."
+    ];
+    const message = document.querySelector("#message");
+    let previous = -1;
+    function newMessage() {
+      let next;
+      do { next = Math.floor(Math.random() * messages.length); } while (next === previous);
+      previous = next;
+      message.textContent = messages[next];
+    }
+    document.querySelector("#comfort").addEventListener("click", () => {
+      message.textContent = "Thank you. That changed absolutely nothing.";
+      window.setTimeout(newMessage, 2200);
+    });
+    newMessage();
+  </script>
+</body>
+</html>
